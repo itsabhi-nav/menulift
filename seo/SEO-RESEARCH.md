@@ -16,3 +16,6 @@ Next.js App Router, multilingual clean English URLs and /hi, existing FAQ/servic
 
 ## Constraints
 No private accounts or external changes were accessed. Search results are indicative, not a statistically valid keyword-volume dataset. Findings reflect available public pages on the research date; recheck platform requirements and Google documentation before substantive updates.
+
+## Follow-up research classification — 15 December 2026
+Tier B: live public web access was available, but no Search Console or keyword API. Public documentation and observed pages are VERIFIED as reviewed on this date; keyword targeting and competitive opportunities are ESTIMATE / qualitative. Volumes, CPC, competition scores, traffic and rankings remain UNAVAILABLE. Current crawler purpose references: [OpenAI](https://developers.openai.com/api/docs/bots), [Google-Extended](https://developers.google.com/crawling/docs/google-extended), [Common Crawl](https://commoncrawl.org/ccbot); metadata and crawling behavior: [Google robots metadata](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag). Website output should be checked after deployment because crawler rules and canonical targets affect indexing.

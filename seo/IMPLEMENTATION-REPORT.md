@@ -32,3 +32,20 @@
 1. Set `NEXT_PUBLIC_SITE_URL` to a test origin and build with `npx next build --webpack`.
 2. Start the built server locally; set `SEO_TEST_ORIGIN` to that server and `SEO_EXPECTED_SITE_URL` to the build origin; run `node --test tests/seo.test.mjs`.
 3. Set `SEO_NOINDEX=true` for non-indexable staging builds and inspect the rendered robots meta; deploys outside recognized preview platforms require explicit configuration.
+
+## Follow-up gap review — 15 December 2026
+
+Scope: the owner requested comparison with `final_claude_seo.md` and safe gap filling. Working branch: `seo/stage-1-20261215`; no follow-up commit, push, deploy, sitemap submission or outreach. The document's staged stop is superseded by the owner's direct request to fill feasible gaps. Existing crawler, canonical, indexing and redirect rules were not changed in this follow-up.
+
+### Completed
+- `BASELINE.md` and `PAGE-BASELINE.csv`: post-SEO production-build baseline for 30 localized pages; no pre-SEO measurements were invented.
+- `TASKS.md`, `DECISIONS-LOG.md`, `OWNER-ACTIONS.md`: task status, crawler decisions, P0 quick wins and explicit deployment/Search Console/analytics/claim verification steps.
+- `KEYWORD-MAPPING.csv`: all 30 localized pages, actual observed H1/headings/metadata, intent hypotheses, qualitative confidence and improvement opportunities. Keyword selections are ESTIMATE; quantitative volumes, CPC and difficulty remain UNAVAILABLE.
+- `REPUTATION-AND-PR.md`, `AI-SEARCH-MONITORING.md`: unsent outreach/review templates and a measurable/manual monitoring method; no external activity claimed. Updated research and strategy labels.
+- `tests/seo.test.mjs`: six passing production tests now also verify unique titles/descriptions, Open Graph/Twitter presence, production indexability, raw FAQ/guidance content and internal page links.
+
+### Test outcomes
+- VERIFIED: 30 page snapshots returned HTTP 200 on the local production build; sitemap and reciprocal alternates, JSON-LD syntax, metadata, unique titles/descriptions, single H1, internal page links, redirect and 404 checks passed. `SEO_TEST_ORIGIN=http://localhost:3017 SEO_EXPECTED_SITE_URL=<build-origin> node --test tests/seo.test.mjs`: 6/6 pass.
+- VERIFIED from previous implementation run: production build passed using webpack with fonts-network access; TypeScript passed; changed SEO files passed scoped lint. Baseline full lint was failing on unrelated existing errors. No source implementation changed in this follow-up.
+- Partially completed: JSON syntax and relevant types checked; full schema.org vocabulary conformance, rich-results eligibility, external broken-link monitoring, production HTTPS/www redirects and real rendering in a mobile browser require separate validation. No Lighthouse baseline or field Core Web Vitals available.
+- Requires external access/owner action: Search Console, Bing, GA4, real evidence for claims, staging and production host checks, explicit AI-training preference and real customer consent; see OWNER-ACTIONS.md.

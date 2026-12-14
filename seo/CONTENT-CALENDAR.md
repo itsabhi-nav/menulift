@@ -11,3 +11,10 @@ Dates depend on actual platform information and owner verification. Refresh exis
 | 5 | Independent help versus direct application | Commercial; owner comparing options | Official platform steps; what Menulift does; transparent price; no implication of platform affiliation | /pricing and platform pages; informed conversion |
 
 Review monthly for changed rules; add an update date only when substantive content is checked and changed. Owner must approve claims, fees, testimonials and customer disclosures.
+
+## Suggested working titles — Recommended
+- P1: “Zomato and Swiggy payouts: a restaurant owner's checklist” — glossary, deduction examples with declared assumptions, official source links and pricing/booking links.
+- P1: “FSSAI for a home or cloud kitchen: what to check first” — improve the existing FSSAI guide, not a duplicate article.
+- P2: “Why a restaurant application gets delayed” — verified document consistency checks and official support routes; link both platform guides.
+- P2: “How [verified kitchen] prepared for launch” — publish only with client consent and documented facts.
+- P2: “Apply directly or get onboarding help?” — fair, current comparison of platform and service scope, fees and limitations.

@@ -9,3 +9,5 @@ Research date: 15 December 2026. All items are opportunities only; no contact, s
 5. Publish an original, sourced restaurant launch checklist or consented case study; ask suitable partners and publications to consider it only if it offers independent value. No automated outreach, paid links or fabricated case studies.
 
 Evaluate each opportunity for topical relevance, real audience, editorial independence, working page and disclosure rules. Track actual contact, responses, published URL and consent only when they occur.
+
+For a consent-based review process and a single, unsent editorial outreach template, see REPUTATION-AND-PR.md. Every prospective submission and message requires owner approval; these are plans, not acquired backlinks.

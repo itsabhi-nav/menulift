@@ -16,3 +16,6 @@ Keywords below are intent hypotheses informed by public SERP and official platfo
 | city-specific registration queries | Local | Unknown | no location pages without verified service-area evidence and distinctive content |
 
 Sources: [Zomato official tutorial](https://www.youtube.com/watch?v=Dz7TYlH_igg), [Swiggy official guide](https://blog.swiggy.com/food/complete-guide-to-partner-with-swiggy/), [FSSAI](https://foscos.fssai.gov.in/assets/docs/fbo/HowtoapplylicenseforRestaurant.pdf), and the competitor pages documented separately. No tool supplied reliable quantitative keyword metrics.
+
+## Data labels and measurement
+All keyword terms and intent/value assessments above are **ESTIMATE** based on qualitative relevance to the observed service and public sources; conversion potential and location fit are qualitative hypotheses, not measured results. For every term: monthly volume **UNAVAILABLE**, organic difficulty **UNAVAILABLE**, advertiser competition **UNAVAILABLE**, CPC **UNAVAILABLE**. No numeric projections are implied. Public source descriptions and their links are **VERIFIED** as reviewed on 15 December 2026; other claims require rechecking.
