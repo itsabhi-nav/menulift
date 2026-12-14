@@ -9,7 +9,7 @@ export const site = {
   ctaLabel: "Book a free call",
   ctaHref: "/book",
   bookLabel: "Book my free call",
-  quizLabel: "Find out what your kitchen needs",
+  quizLabel: "Show me what my kitchen needs",
   quizHint: "Starting or growing a food business? Answer 6 quick questions and see exactly what you still need before you can go live.",
   quizHref: "/check",
   whatsappNumber: "919876543210", // PLACEHOLDER: digits only, with country code
@@ -37,14 +37,14 @@ export const scarcity = {
 
 export const hero = {
   badge: "India's No.1 Zomato and Swiggy onboarding partner",
-  headline: "Get live on Zomato and Swiggy in days, not weeks.",
+  headline: "From your kitchen to Zomato and Swiggy in about 7 days.",
   copy:
     "Start earning sooner. We handle your FSSAI, documents, applications and menu, so your kitchen takes its first orders without the wait.",
-  microcopy: "Free, 20 minutes, no payment needed",
+  microcopy: "Talk in Hindi or English · We reply on WhatsApp the same day",
   proof: [
     { value: "200+", label: "outlets live" }, // PLACEHOLDER
     { value: "7 days", label: "average to go live" }, // PLACEHOLDER
-    { value: "4.9", label: "Google rating" }, // PLACEHOLDER
+    { value: "2", label: "platforms supported" },
   ],
 };
 
@@ -53,7 +53,7 @@ export const stats = [
   { to: 200, suffix: "+", label: "outlets live" },
   { to: 7, suffix: " days", label: "average to go live" },
   { to: 50, suffix: "%+", label: "average order growth" },
-  { to: 4.9, decimals: 1, suffix: "", label: "Google rating" },
+  { to: 2, decimals: 0, suffix: "", label: "platforms supported" },
 ];
 
 export const checklist = [
@@ -72,31 +72,37 @@ export const marquee = [
   "Menu pricing",
   "Food photography",
   "Launch offers",
-  "GST guidance",
   "Payout setup",
 ];
 
 export const audiences = [
   {
-    key: "home",
-    name: "Home kitchen",
-    pain: "Orders only come from word of mouth, and the paperwork for the apps feels out of reach.",
-    outcome: "FSSAI sorted and live on both apps, straight from your own kitchen.",
-    cta: "See what my home kitchen needs",
+    key: "restaurant",
+    name: "New restaurant",
+    pain: "Every week without online orders is sales you never get back.",
+    outcome: "Open with your listing, menu and launch offers ready on day one.",
+    cta: "Get my restaurant live",
   },
   {
     key: "cloud",
     name: "Cloud kitchen",
     pain: "You are paying rent and staff, but listings are slow, buried or still pending.",
     outcome: "Both listings live, menu priced for margin, ready for the dinner rush.",
-    cta: "See what my cloud kitchen needs",
+    cta: "Get my cloud kitchen live",
   },
   {
-    key: "restaurant",
-    name: "New restaurant",
-    pain: "Every week without online orders is sales you never get back.",
-    outcome: "Open with your listing, menu and launch offers ready on day one.",
-    cta: "See what my restaurant needs",
+    key: "home",
+    name: "Home kitchen",
+    pain: "Orders only come from word of mouth, and the paperwork for the apps feels out of reach.",
+    outcome: "FSSAI sorted and live on both apps, straight from your own kitchen.",
+    cta: "Get my home kitchen live",
+  },
+  {
+    key: "live",
+    name: "Already live",
+    pain: "Already on the apps, but your payouts or orders are disappointing?",
+    outcome: "Review your menu pricing and payouts to find opportunities to improve.",
+    cta: "Check what my kitchen needs",
   },
 ];
 

@@ -16,7 +16,7 @@ export function HeroProgress() {
   return (
     <div className="mx-auto max-w-[360px] rounded-3xl border border-white/15 bg-white/10 p-4 text-left backdrop-blur-sm">
       <div className="flex items-center justify-between">
-        <p className="text-[15px] font-semibold">{t("Amma's Tiffin")}</p>
+        <p className="text-[15px] font-semibold">{t("Delhi Rasoi")}</p>
         <span className="relative h-6 w-[88px] text-[12px] font-semibold">
           <span
             className="absolute inset-0 grid place-items-center rounded-full bg-white/15"

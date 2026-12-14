@@ -10,6 +10,7 @@ import { FounderStrip } from "@/components/sections/FounderStrip";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { Guarantees } from "@/components/sections/Guarantees";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
       <Bento />
       <VideoBand />
       <HomeSteps />
+      <Guarantees />
       <FounderStrip />
       <Testimonials />
       <Faq limit={4} />

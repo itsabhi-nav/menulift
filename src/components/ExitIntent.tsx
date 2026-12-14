@@ -61,9 +61,9 @@ export function ExitIntent() {
         <Link
           href={site.quizHref}
           onClick={() => setOpen(false)}
-          className="mt-7 flex min-h-14 items-center justify-center rounded-full bg-ink text-[17px] font-semibold text-paper"
+          className="mt-7 flex min-h-16 flex-col items-center justify-center rounded-full bg-ink px-4 py-2 text-[17px] font-semibold leading-tight text-paper"
         >
-          {site.quizLabel}
+          <span>{site.quizLabel}</span><span className="mt-1 text-[12px] font-medium text-paper/70">{t("Free 2-minute checklist")}</span>
         </Link>
         <button type="button" onClick={() => setOpen(false)} className="mt-4 w-full text-center text-[14px] text-slate underline">
           {t("No thanks")}

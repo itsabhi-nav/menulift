@@ -64,9 +64,7 @@ export function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t("Chat with Menulift on WhatsApp")}
-        className={`fixed bottom-5 right-4 z-40 h-14 w-14 place-items-center rounded-full bg-wa text-white shadow-xl transition-[transform,opacity] hover:scale-105 md:bottom-6 md:grid ${
-          pastHero || onBook ? "hidden" : "grid"
-        }`}
+        className={`fixed bottom-5 right-4 z-40 h-12 w-12 place-items-center rounded-full bg-wa text-white shadow-xl transition-[transform,opacity] hover:scale-105 md:bottom-6 md:grid md:h-14 md:w-14 ${pastHero || onBook ? "hidden" : "grid"}`}
       >
         <WhatsApp className="h-8 w-8" />
       </a>

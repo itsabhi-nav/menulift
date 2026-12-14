@@ -148,8 +148,8 @@ export function Problems() {
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link href={site.quizHref} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-accent px-7 text-[16px] font-semibold text-ink transition-transform hover:-translate-y-0.5">
-                {site.quizLabel}
+              <Link href={site.quizHref} className="inline-flex min-h-[60px] items-center justify-center gap-2 rounded-full bg-accent px-7 py-2 text-[16px] font-semibold text-ink transition-transform hover:-translate-y-0.5">
+                <span className="text-center leading-tight"><span className="block">{site.quizLabel}</span><span className="mt-1 block text-[12px] font-medium text-ink/70">{t("Free 2-minute checklist")}</span></span>
                 <Arrow className="h-4 w-4" />
               </Link>
               <Link href={site.ctaHref} className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/25 px-7 text-[16px] font-semibold transition-colors hover:border-accent hover:text-accent">

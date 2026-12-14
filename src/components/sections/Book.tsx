@@ -100,7 +100,7 @@ export function Book() {
               {site.quizHint}
             </p>
             <Link href={site.quizHref} className="mt-4 inline-flex items-center gap-2 font-bold text-accent hover:underline">
-              {site.quizLabel}
+              <span><span className="block">{site.quizLabel}</span><span className="mt-1 block text-[12px] font-medium text-paper/60">{t("Free 2-minute checklist")}</span></span>
               <Arrow />
             </Link>
           </div>

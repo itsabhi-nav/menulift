@@ -7,11 +7,12 @@ import { PageHeader } from "./PageHeader";
 import { CtaBand } from "./sections/CtaBand";
 import { Check, Arrow } from "./ui";
 import { JsonLd } from "./JsonLd";
-import { useContent, useLocale } from "@/components/I18n";
+import { useContent, useLocale, useT } from "@/components/I18n";
 
 export function SeoPage({ doc }: { doc: SeoDoc }) {
   const { site } = useContent();
   const locale = useLocale();
+  const t = useT();
   const docContent = locale === "hi" && doc.hi ? doc.hi : doc;
   const faqItems = docContent.faqs;
   return (
@@ -79,7 +80,7 @@ export function SeoPage({ doc }: { doc: SeoDoc }) {
                 ))}
               </ul>
               <Link href={site.quizHref} className="mt-7 inline-flex items-center gap-2 font-semibold underline underline-offset-4">
-                {site.quizLabel}
+                <span><span className="block">{site.quizLabel}</span><span className="mt-1 block text-[12px] font-medium text-slate">{t("Free 2-minute checklist")}</span></span>
                 <Arrow className="h-4 w-4" />
               </Link>
             </div>
@@ -87,8 +88,8 @@ export function SeoPage({ doc }: { doc: SeoDoc }) {
             <div className="rounded-[1.75rem] bg-ink p-6 text-paper sm:p-10">
               <h2 className="text-[26px] leading-tight sm:text-[34px]">{locale === "hi" ? "पता नहीं कहाँ खड़े हैं?" : "Not sure where you stand?"}</h2>
               <p className="mt-3 text-[16px] leading-relaxed text-slate-light">{site.quizHint}</p>
-              <Link href={site.quizHref} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-ink">
-                {site.quizLabel}
+              <Link href={site.quizHref} className="mt-6 inline-flex min-h-14 flex-col items-center justify-center rounded-full bg-accent px-6 py-2 font-semibold leading-tight text-ink">
+                <span>{site.quizLabel}</span><span className="mt-1 text-[12px] font-medium text-ink/70">{t("Free 2-minute checklist")}</span>
               </Link>
             </div>
           )}

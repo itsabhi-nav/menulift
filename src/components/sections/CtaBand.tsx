@@ -23,8 +23,8 @@ export function CtaBand() {
           >
             {site.ctaLabel}
           </Link>
-          <Link href={site.quizHref} className="group inline-flex min-h-[56px] items-center justify-center gap-2 rounded-full border-2 border-ink bg-transparent px-8 text-[17px] font-semibold text-ink transition-colors hover:bg-ink hover:text-accent">
-            {site.quizLabel}
+          <Link href={site.quizHref} className="group inline-flex min-h-[64px] items-center justify-center gap-2 rounded-full border-2 border-ink bg-transparent px-8 py-2 text-[17px] font-semibold text-ink transition-colors hover:bg-ink hover:text-accent">
+            <span className="text-center leading-tight"><span className="block">{site.quizLabel}</span><span className="mt-1 block text-[12px] font-medium opacity-75">{t("Free 2-minute checklist")}</span></span>
             <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>

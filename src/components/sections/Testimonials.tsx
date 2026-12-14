@@ -102,15 +102,8 @@ export function Testimonials() {
               <Words text={t("What owners say")} />
             </h2>
             <p className="flex items-center gap-3 text-[15px] text-slate-light">
-              <span className="font-display text-[40px] leading-none text-paper">4.9</span>
-              <span className="leading-tight">
-                <span className="flex gap-0.5 text-accent">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4" />
-                  ))}
-                </span>
-                {t("Google rating")}
-              </span>
+              <span className="font-display text-[40px] leading-none text-paper">2</span>
+              <span className="leading-tight">{t("platforms supported")}<br />Zomato &amp; Swiggy</span>
             </p>
           </div>
         </div>

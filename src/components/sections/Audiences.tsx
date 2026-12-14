@@ -13,21 +13,20 @@ const icons: Record<string, React.ReactNode> = {
   restaurant: (
     <path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7M6 6.5h4M18 3c-2 2-3 4.5-3 8h3v10" />
   ),
+  live: <path d="M3 12h4l3 6 4-12 3 6h4" />,
 };
 
-const skins = ["bg-ink text-paper", "bg-ink text-paper", "bg-ink text-paper"];
-
-const photos: Record<string, { src: string; alt: string }> = {
-  home: { src: "/photos/home.jpg", alt: "Cooking an omelette on a gas stove in a home kitchen" },
-  cloud: { src: "/photos/cooks.jpg", alt: "Two cooks preparing dough in a small kitchen" },
-  restaurant: { src: "/photos/oven.jpg", alt: "A baker sliding food into a wood-fired oven" },
+const photos: Record<string, string> = {
+  restaurant: "/photos/restaurant-india.jpg",
+  cloud: "/photos/cloud-kitchen-india.jpg",
+  home: "/photos/home-kitchen-india.jpg",
+  live: "/photos/live-restaurant-india.jpg",
 };
 
 function Photo({ k }: { k: string }) {
-  const t = useT();
   return (
     <>
-      <Image src={photos[k].src} alt={t(photos[k].alt)} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+      <Image src={photos[k]} alt="" fill sizes="(min-width: 1024px) 45vw, (min-width: 640px) 350px, 82vw" className="object-cover object-center" aria-hidden />
       <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10" aria-hidden />
     </>
   );
@@ -63,11 +62,11 @@ export function Audiences() {
           return (
             <Link
               key={a.key}
-              href={`/check?type=${a.key}`}
+              href={a.key === "live" ? "/check" : `/check?type=${a.key}`}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               data-cursor
-              className={`relative flex h-[520px] min-w-0 flex-col justify-between overflow-hidden rounded-[2rem] p-8 ${skins[i]}`}
+              className="relative flex h-[520px] min-w-0 flex-col justify-between overflow-hidden rounded-[2rem] bg-ink p-8 text-paper"
             >
               <Photo k={a.key} />
 
@@ -118,8 +117,9 @@ export function Audiences() {
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-current" />
                     {a.outcome}
                   </p>
-                  <span className="mt-6 inline-block rounded-full bg-accent px-6 py-3 text-[15px] font-bold text-ink">
-                    {a.cta}
+                  <span className="mt-6 inline-flex min-h-14 flex-col items-center justify-center rounded-full bg-accent px-6 py-2 text-center text-[15px] font-bold leading-tight text-ink">
+                    <span>{a.cta}</span>
+                    <span className="mt-1 text-[12px] font-medium text-ink/70">{t("Free 2-minute checklist")}</span>
                   </span>
                 </div>
               </div>
@@ -133,12 +133,12 @@ export function Audiences() {
         {audiences.map((a) => (
           <Link
             key={a.key}
-            href={`/check?type=${a.key}`}
+            href={a.key === "live" ? "/check" : `/check?type=${a.key}`}
             className="relative flex min-h-[460px] w-[82vw] max-w-[350px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[1.75rem] bg-ink p-5 text-paper transition-transform active:scale-[0.99]"
           >
             <Photo k={a.key} />
             <span className="relative self-start rounded-full bg-white/15 px-3.5 py-1.5 text-[13px] font-medium backdrop-blur-sm">
-              {t("For")} {a.name.toLowerCase()}{locale === "hi" ? "" : "s"}
+              {a.key === "live" ? a.name : <>{t("For")} {a.name.toLowerCase()}{locale === "hi" ? "" : "s"}</>}
             </span>
             <div className="relative">
               <h3 className="font-display text-[34px] leading-none">{a.name}</h3>
@@ -150,9 +150,9 @@ export function Audiences() {
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-live" />
                 {a.outcome}
               </p>
-              <span className="mt-5 flex min-h-12 items-center justify-between rounded-full bg-accent px-5 text-[15px] font-bold text-ink">
-                {a.cta}
-                <Arrow className="h-4 w-4 shrink-0" />
+              <span className="relative mt-5 flex min-h-14 items-center justify-center rounded-full bg-accent px-9 py-2 text-center text-[15px] font-bold leading-tight text-ink">
+                <span><span className="block">{a.cta}</span><span className="mt-1 block text-[12px] font-medium text-ink/70">{t("Free 2-minute checklist")}</span></span>
+                <Arrow className="absolute right-4 h-4 w-4" />
               </span>
             </div>
           </Link>

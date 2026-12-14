@@ -172,9 +172,9 @@ export function Nav() {
             <Link
               href={site.quizHref}
               onClick={() => setOpen(false)}
-              className="mt-3 flex min-h-12 items-center justify-center rounded-full border border-line-dark text-[16px] font-medium"
+              className="mt-3 flex min-h-14 flex-col items-center justify-center rounded-full border border-line-dark px-4 py-2 text-[16px] font-medium leading-tight"
             >
-              {site.quizLabel}
+              <span>{site.quizLabel}</span><span className="mt-1 text-[12px] text-paper/60">{t("Free 2-minute checklist")}</span>
             </Link>
             <a
               href={`https://wa.me/${site.whatsappNumber}`}
