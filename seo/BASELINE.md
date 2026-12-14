@@ -15,7 +15,7 @@ This is a **post-implementation baseline**, captured from the existing productio
 `PAGE-BASELINE.csv` records status, title, description, canonical path, H1, supporting headings, robots, OG/Twitter and JSON-LD types for each of the 30 localized indexable pages. Captured from a production build using a non-production test origin; paths are relative so no domain is hardcoded. All 30 returned 200. The prior production regression run checked those same 30 pages, English-prefix 308 and a missing-page 404.
 
 ## Risk baseline
-- VERIFIED: current source permits GPTBot, OAI-SearchBot and PerplexityBot on public paths; no owner decision on AI-training use is on record. Preserve the current policy pending owner instruction; do not describe it as undecided in effect. See DECISIONS-LOG.md.
+- VERIFIED at baseline commit `9ca85ba`: source permitted GPTBot, OAI-SearchBot and PerplexityBot on public paths. A later owner instruction supersedes the GPTBot rule; see DECISIONS-LOG.md for the current local policy.
 - VERIFIED: admin and credits paths are excluded in robots; admin and credits also emit noindex where applicable. A disallowed page may not be crawled to discover its noindex; robots is not access control.
 - VERIFIED: source flags prices, claims, stories, founder/contact information as placeholders. External verification, real consent and six first-lakh guarantee conditions are UNAVAILABLE.
 - VERIFIED: generated `llms.txt` is optional. It is not a guaranteed search, indexing or AI ranking mechanism.

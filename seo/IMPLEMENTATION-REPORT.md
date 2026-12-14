@@ -49,3 +49,8 @@ Scope: the owner requested comparison with `final_claude_seo.md` and safe gap fi
 - VERIFIED from previous implementation run: production build passed using webpack with fonts-network access; TypeScript passed; changed SEO files passed scoped lint. Baseline full lint was failing on unrelated existing errors. No source implementation changed in this follow-up.
 - Partially completed: JSON syntax and relevant types checked; full schema.org vocabulary conformance, rich-results eligibility, external broken-link monitoring, production HTTPS/www redirects and real rendering in a mobile browser require separate validation. No Lighthouse baseline or field Core Web Vitals available.
 - Requires external access/owner action: Search Console, Bing, GA4, real evidence for claims, staging and production host checks, explicit AI-training preference and real customer consent; see OWNER-ACTIONS.md.
+
+## Owner-requested crawler correction
+- Local `robots.txt` now disallows GPTBot on all paths and continues allowing OAI-SearchBot on public pages, with protected paths excluded. The same GPTBot restriction applies to preview robots rules. This change affects the OpenAI training crawler only; it does not block training crawlers from other organizations.
+- `final_claude_seo.md` outside the repository now records the owner's OpenAI crawler preference and requires site URLs to come from the configured environment variable. The prompt itself is a workspace file and is not tracked by this repository.
+- VERIFIED locally: generated robots output has the intended separate groups; scoped lint and TypeScript pass. Live rules remain unchanged until deployment; verify the deployed file afterwards.

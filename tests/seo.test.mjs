@@ -29,6 +29,8 @@ test("robots and llms files use configured origin and protect admin paths", asyn
   assert.ok(robots.body.includes(`Sitemap: ${canonical}/sitemap.xml`));
   assert.match(robots.body, /Disallow: \/admin/);
   for (const bot of ["GPTBot", "OAI-SearchBot", "PerplexityBot"]) assert.ok(robots.body.includes(`User-Agent: ${bot}`));
+  assert.match(robots.body, /User-Agent: GPTBot\s+Disallow: \/(?:\s|$)/);
+  assert.match(robots.body, /User-Agent: OAI-SearchBot[\s\S]*?Allow: \//);
   const llms = await page("/llms.txt");
   assert.equal(llms.response.status, 200);
   assert.ok(llms.body.includes(`${canonical}/zomato-onboarding`));

@@ -15,7 +15,7 @@ Impact/Effort: H high, M medium, L low. P0: indexing/trust blockers or high impa
 | T04 | 2 | Structured data accuracy and external rich-results validation | P1 | H | M | Partially completed | tests/seo.test.mjs, IMPLEMENTATION-REPORT.md | JSON syntax and presence checked; semantic/schema.org validation and Google live tools outstanding. |
 | T05 | 2 | Staging protection and production indexability | P0 | H | M | Partially completed | src/lib/seo.ts, BASELINE.md | Config logic tested; host-specific preview headers and deployed origin require verification. |
 | T06 | 2 | Real claims, founder, contacts, prices, testimonials and guarantee conditions | P0 | H | H | Requires human approval | OWNER-ACTIONS.md, src/lib/content.ts | Existing placeholders must be verified, corrected or removed by owner. |
-| T07 | 2 | Choose AI search versus training crawler policy | P1 | H | L | Requires human approval | DECISIONS-LOG.md, OWNER-ACTIONS.md | GPTBot currently allowed; no owner preference on record. |
+| T07 | 2 | Choose AI search versus training crawler policy | P1 | H | L | Partially completed | DECISIONS-LOG.md, OWNER-ACTIONS.md | Owner requested GPTBot block and OAI-SearchBot access; verify deployment and decide other training crawlers separately. |
 | T08 | 2 | Full lint and visual/mobile/field performance | P1 | H | H | Partially completed | BASELINE.md, IMPLEMENTATION-REPORT.md | Full lint has pre-existing errors; Lighthouse/browser and field metrics unavailable. |
 | T09 | 2 | Search Console, Bing, analytics, sitemap submission | P1 | H | M | Requires external access | OWNER-ACTIONS.md | Not connected or submitted. |
 | T10 | 2 | Real local address, business profile, local schema | P2 | M | M | Not applicable | SEO-RESEARCH.md | Cannot assert a physical location without evidence; reassess if supplied. |
@@ -28,4 +28,4 @@ Impact/Effort: H high, M medium, L low. P0: indexing/trust blockers or high impa
 1. Confirm actual origin in `NEXT_PUBLIC_SITE_URL` for the production build and verify rendered canonical/sitemap after deployment.
 2. Replace or substantiate placeholder numbers, reviews, prices and contact/founder details; provide the six guarantee conditions.
 3. Verify Search Console ownership and submit `/sitemap.xml` after the live build is confirmed.
-4. Decide AI training crawler policy explicitly; current GPTBot access is allowed.
+4. After deployment verify GPTBot is blocked and OAI-SearchBot remains allowed; decide other training-crawler policies separately.

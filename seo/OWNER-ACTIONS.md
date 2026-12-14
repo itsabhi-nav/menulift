@@ -12,7 +12,7 @@
 
 ## P1: analytics, consent and crawler choice
 7. Confirm privacy/consent requirements and property ownership with the appropriate adviser. If desired, configure the existing analytics environment IDs and publish an approved privacy/consent implementation. In GA4 DebugView, verify `check_completed` and `booking_made` only after a completed action using isolated test data. Confirm the correct GA4 property and exclude test traffic. Google Ads conversion IDs/labels require their own approved setup.
-8. Decide whether training crawlers may access site content. Existing policy explicitly permits `GPTBot` and search discovery via `OAI-SearchBot` for public paths. OpenAI documents these as separate controls: https://developers.openai.com/api/docs/bots. Separately review Google-Extended https://developers.google.com/crawling/docs/google-extended and other crawler policies. No crawler change has been made in this follow-up.
+8. The local policy now disallows `GPTBot` and allows `OAI-SearchBot` on public pages. Verify the deployed `/robots.txt` after publishing; it is not live until then. OpenAI documents the separate controls at https://developers.openai.com/api/docs/bots. Other companies' crawlers are unaffected; decide separately whether to change Google-Extended https://developers.google.com/crawling/docs/google-extended or other training-crawler policies.
 9. For staging builds outside automatically detected Vercel/Netlify previews, set `SEO_NOINDEX=true` **at build time** and ideally use access control. On the actual staging deployment inspect rendered robots metadata and verify production has not inherited this setting. Robots rules and noindex are not substitutes for authentication.
 
 ## P2: evidence, performance and publishing

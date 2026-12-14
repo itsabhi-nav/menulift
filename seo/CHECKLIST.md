@@ -14,4 +14,4 @@
 - [x] Add post-SEO baseline, 30-page observed metadata snapshot, decision log, task tracker, owner instructions, PR/review templates and AI monitoring plan.
 - [x] Expand automated validation to metadata uniqueness, social tags, raw HTML and internal page links; six checks passed on the local production build.
 - [ ] Verify live-host preview noindex, production indexability, semantic structured-data eligibility and actual mobile/Lighthouse/field performance with appropriate external access.
-- [ ] Owner: decide AI-training policy. The existing public robots explicitly allows GPTBot; this is a current rule, not a documented owner preference.
+- [ ] After deployment, verify GPTBot is blocked and OAI-SearchBot remains allowed. Other providers' training policies still need an owner decision.
