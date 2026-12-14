@@ -33,7 +33,7 @@ which does not persist on Netlify/Vercel.
 4. Set these production environment variables:
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://menulift.in
+NEXT_PUBLIC_SITE_URL=https://example.com
 ADMIN_PASSWORD=<strong-random-password>
 ADMIN_SECRET=<long-random-secret>
 NEXT_PUBLIC_SUPABASE_URL=https://ttiwoorafshshautkadc.supabase.co
@@ -45,3 +45,7 @@ The SQL creates the `leads` and `settings` tables used for bookings, enquiries, 
 It also enables Row Level Security and does not create public policies, preventing browser access through Supabase's public REST API.
 
 Content lives in `src/lib/content.ts`.
+
+`NEXT_PUBLIC_SITE_URL` must be the public canonical origin (without a path) and must be set when building for production. Local development falls back to `http://localhost:3000`. Set `SEO_NOINDEX=true` for staging builds; Vercel previews and Netlify deploy previews are also marked noindex. Search engine settings, canonical URLs, sitemap and `llms.txt` are generated from this configuration. Rebuild when changing these values.
+
+SEO research, implementation notes and the post-deployment checklist are in `seo/`. To run the production SEO regression tests, set `SEO_TEST_ORIGIN` to the local server and `SEO_EXPECTED_SITE_URL` to the origin used at build time, then run `node --test tests/seo.test.mjs`.

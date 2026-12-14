@@ -1,0 +1,13 @@
+# Content calendar — proposed, not published
+
+Dates depend on actual platform information and owner verification. Refresh existing pages first; do not produce near-duplicates.
+
+| Priority | Topic / target query | Intent and reader | Useful structure | Links / outcome |
+| --- | --- | --- | --- | --- |
+| 1 | Platform fee and restaurant payout checklist / Zomato Swiggy commission and deductions | Commercial; existing restaurant | Distinguish platform terms, delivered sales, fees, discounts, taxes and worked examples with assumptions; cite current agreements | /pricing, /faq, /book; qualified consultations |
+| 2 | FSSAI for home and cloud kitchens | Informational; new owner | Registration vs licence; current FoSCoS process; official sources and case-specific exceptions | Improve /fssai-for-cloud-kitchen and /documents-for-zomato-swiggy; readiness check |
+| 3 | Applications rejected or delayed | Informational; applicants | Document matching, menu and image checks; escalation routes; verified examples | Improve platform pages; /check |
+| 4 | Actual launch case study | Commercial; prospective client | Only with client consent and verified dates, scope, cost and outcome; explain limits | /results, /how-it-works; trust |
+| 5 | Independent help versus direct application | Commercial; owner comparing options | Official platform steps; what Menulift does; transparent price; no implication of platform affiliation | /pricing and platform pages; informed conversion |
+
+Review monthly for changed rules; add an update date only when substantive content is checked and changed. Owner must approve claims, fees, testimonials and customer disclosures.

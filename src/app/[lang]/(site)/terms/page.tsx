@@ -18,7 +18,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
   const sections = hi
     ? [
         ["वेबसाइट का उपयोग", "आप Menulift के बारे में जानने, किचन रेडीनेस जाँचने, पूछताछ भेजने या कॉल बुक करने के लिए वेबसाइट उपयोग कर सकते हैं। फॉर्म, ऑटोमेशन या सुरक्षित एडमिन क्षेत्र का गलत इस्तेमाल न करें।"],
-        ["सेवा और कीमत", "किचन और डॉक्यूमेंट की जाँच के बाद दायरा, कीमत और डिलीवरी की तारीख सीधे तय होती है। फ्री कॉल या अनुमान मंज़ूरी या निश्चित प्लेटफॉर्म समय की गारंटी नहीं देते।"],
+        ["सेवा और कीमत", "किचन और डॉक्यूमेंट की जाँच के बाद दायरा, कीमत, समय और किसी लागू गारंटी की शर्तें सीधे तय होती हैं। प्लेटफॉर्म की मंज़ूरी उनके स्वतंत्र निर्णय पर निर्भर करती है।"],
         ["प्लेटफॉर्म की मंज़ूरी", "Zomato और Swiggy लिस्टिंग और आवेदन स्वतंत्र रूप से जाँचते हैं। Menulift एक स्वतंत्र सेवा है और किसी प्लेटफॉर्म से संबद्ध नहीं है।"],
         ["जानकारी की सटीकता", "बिज़नेस, पहचान, लाइसेंस और बैंक विवरण सही देना आपका उत्तरदायित्व है। अंतिम नियम हर मामले में अलग से कन्फर्म किए जाते हैं।"],
         ["रद्दीकरण और बुकिंग", "आप Menulift से संपर्क करके बुक की गई कॉल रद्द या दोबारा तय करा सकते हैं। कोई भुगतान सेवा शुरू होने से पहले सहमत और बताई जाती है।"],
@@ -26,7 +26,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       ]
     : [
         ["Website use", "You may use this website to learn about Menulift, check your kitchen readiness, submit an enquiry or book a call. Do not misuse forms, automated systems or protected admin areas."],
-        ["Services and pricing", "Any scope, price and delivery date are confirmed directly after review of your kitchen and documents. Free calls and estimates do not guarantee approval or a specific platform timeline."],
+        ["Services and pricing", "Scope, price, timing and the terms of any applicable guarantee are confirmed directly after review of your kitchen and documents. Platform approval remains subject to each platform's independent decision."],
         ["Platform approval", "Zomato and Swiggy independently review listings and applications. Menulift is an independent service and is not affiliated with or endorsed by either platform."],
         ["Information accuracy", "You are responsible for providing accurate business, identity, licence and bank details. Requirements can change, so final applicability is confirmed case by case."],
         ["Cancellations and bookings", "A booked call can be rescheduled or cancelled by contacting Menulift. Any paid-service terms must be agreed and communicated before work begins."],

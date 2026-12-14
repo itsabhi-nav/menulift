@@ -2,12 +2,23 @@
 
 import Link from "@/components/L";
 import type { SeoDoc } from "@/lib/seo";
-import { siteUrl } from "@/lib/seo";
+import { seoPages, siteUrl, visiblePath } from "@/lib/seo";
 import { PageHeader } from "./PageHeader";
 import { CtaBand } from "./sections/CtaBand";
 import { Check, Arrow } from "./ui";
 import { JsonLd } from "./JsonLd";
 import { useContent, useLocale, useT } from "@/components/I18n";
+
+const officialSources: Record<string, { href: string; label: string }[]> = {
+  "zomato-onboarding": [{ href: "https://www.youtube.com/watch?v=Dz7TYlH_igg", label: "Zomato's restaurant onboarding guide" }],
+  "swiggy-onboarding": [{ href: "https://blog.swiggy.com/food/complete-guide-to-partner-with-swiggy/", label: "Swiggy's restaurant partner guide" }],
+  "documents-for-zomato-swiggy": [
+    { href: "https://www.youtube.com/watch?v=Dz7TYlH_igg", label: "Zomato's restaurant onboarding guide" },
+    { href: "https://blog.swiggy.com/food/complete-guide-to-partner-with-swiggy/", label: "Swiggy's restaurant partner guide" },
+    { href: "https://foscos.fssai.gov.in/assets/docs/fbo/HowtoapplylicenseforRestaurant.pdf", label: "FSSAI restaurant application guide" },
+  ],
+  "fssai-for-cloud-kitchen": [{ href: "https://foscos.fssai.gov.in/assets/docs/fbo/HowtoapplylicenseforRestaurant.pdf", label: "FSSAI restaurant application guide" }],
+};
 
 export function SeoPage({ doc }: { doc: SeoDoc }) {
   const { site } = useContent();
@@ -24,7 +35,7 @@ export function SeoPage({ doc }: { doc: SeoDoc }) {
             {
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+                { "@type": "ListItem", position: 1, name: t("Home"), item: `${siteUrl}${visiblePath(locale)}` },
                 { "@type": "ListItem", position: 2, name: docContent.h1, item: `${siteUrl}/${locale === "hi" ? `hi/${doc.path}` : doc.path}` },
               ],
             },
@@ -49,6 +60,10 @@ export function SeoPage({ doc }: { doc: SeoDoc }) {
         }}
       />
       <PageHeader title={docContent.h1} sub={docContent.answer} />
+
+      <nav aria-label={locale === "hi" ? "ब्रेडक्रम्ब" : "Breadcrumb"} className="bg-paper px-4 pt-6 text-[14px] text-slate sm:px-8">
+        <div className="mx-auto max-w-[1360px]"><Link href="/" className="underline underline-offset-4">{t("Home")}</Link><span aria-hidden="true"> / </span><span aria-current="page">{docContent.h1}</span></div>
+      </nav>
 
       <section className="bg-paper py-12 text-ink sm:py-28">
         <div className="mx-auto grid max-w-[1360px] gap-10 px-4 sm:px-8 lg:grid-cols-[1fr_1fr] lg:gap-20">
@@ -95,6 +110,9 @@ export function SeoPage({ doc }: { doc: SeoDoc }) {
           )}
         </div>
       </section>
+
+      {officialSources[doc.path] && <section className="bg-white px-4 pb-12 text-ink sm:px-8 sm:pb-20"><div className="mx-auto max-w-[900px]"><h2 className="text-[22px] font-semibold">{t("Official sources")}</h2><p className="mt-2 text-[15px] text-slate">{t("Check current requirements and fees directly with the relevant platform or authority.")}</p><ul className="mt-4 space-y-2">{officialSources[doc.path].map((source) => <li key={source.href}><a href={source.href} className="font-medium underline underline-offset-4">{t(source.label)} ↗</a></li>)}</ul></div></section>}
+      <section className="bg-paper px-4 py-10 text-ink sm:px-8 sm:py-14"><div className="mx-auto max-w-[900px]"><h2 className="text-[22px] font-semibold">{t("Related guides")}</h2><ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">{seoPages.filter((page) => page.path !== doc.path).map((page) => <li key={page.path}><Link href={`/${page.path}`} className="font-medium underline underline-offset-4">{locale === "hi" && page.hi ? page.hi.h1 : page.h1}</Link></li>)}</ul></div></section>
 
       <section className="bg-white py-12 text-ink sm:py-28">
         <div className="mx-auto max-w-[900px] px-4 sm:px-8">

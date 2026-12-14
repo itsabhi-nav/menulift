@@ -6,8 +6,7 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Analytics } from "@/components/Analytics";
 import { JsonLd } from "@/components/JsonLd";
 import { LocaleProvider } from "@/components/I18n";
-import { normalizedSiteUrl, pageMetadata } from "@/lib/seo";
-import { founder } from "@/lib/content";
+import { blockSearchIndex, normalizedSiteUrl, pageMetadata } from "@/lib/seo";
 import { isLocale, locales } from "@/lib/i18n";
 import { defaultPersonalSettings } from "@/lib/personal-settings";
 import { RouteProgress } from "@/components/RouteProgress";
@@ -21,9 +20,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const hi = lang === "hi";
   return {
     metadataBase: new URL(normalizedSiteUrl),
+    ...(blockSearchIndex ? { robots: { index: false, follow: false } } : {}),
     ...pageMetadata({
       lang: hi ? "hi" : "en",
-      title: "Menulift | Get live on Zomato and Swiggy",
+      title: "Zomato and Swiggy Onboarding Service | Menulift",
       description:
         "Menulift gets home kitchens, cloud kitchens and new restaurants live on Zomato and Swiggy. Take the free readiness check or book a free call.",
       hiTitle: "Menulift | Zomato और Swiggy पर कुछ ही दिनों में लाइव हों",
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       alternateLocale: hi ? ["en_IN"] : ["hi_IN"],
       url: `${normalizedSiteUrl}${hi ? "/hi" : ""}`,
       siteName: "Menulift",
-      title: hi ? "Menulift | Zomato और Swiggy पर कुछ ही दिनों में लाइव हों" : "Menulift | Get live on Zomato and Swiggy",
+      title: hi ? "Menulift | Zomato और Swiggy पर कुछ ही दिनों में लाइव हों" : "Zomato and Swiggy Onboarding Service | Menulift",
       description: hi
         ? "Menulift होम किचन, क्लाउड किचन और नए रेस्टोरेंट को Zomato और Swiggy पर लाइव कराता है।"
         : "Menulift gets home kitchens, cloud kitchens and new restaurants live on Zomato and Swiggy.",
@@ -56,10 +56,6 @@ export default async function RootLayout({ children, params }: { children: React
   if (!isLocale(lang)) notFound();
   return (
     <html lang={lang} className={fontClasses}>
-      <head>
-        <link rel="preload" as="image" href="/photos/founder.jpg" fetchPriority="high" />
-        <link rel="preconnect" href="https://ttiwoorafshshautkadc.supabase.co" />
-      </head>
       <body>
         <RouteProgress />
         <LocaleProvider locale={lang} personal={defaultPersonalSettings}>{children}</LocaleProvider>
@@ -74,7 +70,6 @@ export default async function RootLayout({ children, params }: { children: React
                 "@id": `${normalizedSiteUrl}/#organization`,
                 name: "Menulift",
                 url: normalizedSiteUrl,
-                founder: { "@type": "Person", name: founder.name, ...(founder.linkedin ? { sameAs: [founder.linkedin] } : {}) },
               },
               {
                 "@type": "WebSite",
@@ -83,15 +78,6 @@ export default async function RootLayout({ children, params }: { children: React
                 name: "Menulift",
                 inLanguage: ["en-IN", "hi-IN"],
                 publisher: { "@id": `${normalizedSiteUrl}/#organization` },
-              },
-              {
-                "@type": "ProfessionalService",
-                "@id": `${normalizedSiteUrl}/#service`,
-                name: "Menulift",
-                url: normalizedSiteUrl,
-                description: "Document preparation, application filing, follow-up and menu setup for Zomato and Swiggy onboarding.",
-                areaServed: { "@type": "Country", name: "India" },
-                founder: { "@type": "Person", name: founder.name, ...(founder.linkedin ? { sameAs: [founder.linkedin] } : {}) },
               },
             ],
           }}

@@ -1,8 +1,23 @@
 /** Content for the search landing pages. Facts here are general; confirm specifics on the call. */
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://menulift.in";
-export const normalizedSiteUrl = siteUrl.replace(/\/+$/, "");
+// Configure the canonical origin at build time; never infer it from a request host.
+export const normalizedSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000").replace(/\/+$/, "");
+export const siteUrl = normalizedSiteUrl;
+export const blockSearchIndex = process.env.SEO_NOINDEX === "true" || process.env.VERCEL_ENV === "preview" || process.env.CONTEXT === "deploy-preview";
 
 export type Locale = "en" | "hi";
+
+const hindiPageMetadata: Record<string, { title: string; description: string }> = {
+  "how-it-works": { title: "Zomato और Swiggy ऑनबोर्डिंग कैसे काम करती है | Menulift", description: "फ्री कॉल से डॉक्यूमेंट, आवेदन और मेन्यू सेटअप तक Menulift की ऑनबोर्डिंग प्रक्रिया जानें।" },
+  pricing: { title: "Zomato और Swiggy ऑनबोर्डिंग की कीमत | Menulift", description: "Menulift की ऑनबोर्डिंग सेवाओं और कीमतों की तुलना करें और फ्री कॉल बुक करें।" },
+  results: { title: "किचन ऑनबोर्डिंग के नतीजे | Menulift", description: "Menulift के साथ Zomato और Swiggy ऑनबोर्डिंग की कहानियाँ देखें।" },
+  about: { title: "Menulift के बारे में | किचन ऑनबोर्डिंग सहायता", description: "जानें Menulift होम किचन, क्लाउड किचन और रेस्टोरेंट की ऑनबोर्डिंग में कैसे मदद करता है।" },
+  faq: { title: "Zomato और Swiggy ऑनबोर्डिंग सवाल | Menulift", description: "FSSAI, डॉक्यूमेंट, फीस, समय और मेन्यू सेटअप से जुड़े सवालों के जवाब पढ़ें।" },
+  book: { title: "फ्री ऑनबोर्डिंग कॉल बुक करें | Menulift", description: "अपने किचन के डॉक्यूमेंट और Zomato व Swiggy ऑनबोर्डिंग पर फ्री कॉल बुक करें।" },
+  check: { title: "फ्री किचन रेडीनेस चेक | Menulift", description: "छह सवालों से जानें कि आपके किचन को Zomato और Swiggy पर जाने से पहले क्या चाहिए।" },
+  partners: { title: "Menulift के साथ पार्टनर बनें", description: "किचन और रेस्टोरेंट ऑनबोर्डिंग में Menulift के साथ पार्टनरशिप के बारे में जानें।" },
+  privacy: { title: "गोपनीयता नीति | Menulift", description: "जानें Menulift वेबसाइट पर आपकी जानकारी का उपयोग कैसे होता है।" },
+  terms: { title: "उपयोग के नियम | Menulift", description: "Menulift वेबसाइट और ऑनबोर्डिंग सेवाओं के उपयोग के नियम पढ़ें।" },
+};
 
 export function visiblePath(locale: Locale, path = "") {
   const cleanPath = path ? `/${path.replace(/^\/+|\/+$/g, "")}` : "";
@@ -37,9 +52,12 @@ export function pageMetadata({
   hiDesc?: string;
 }) {
   const hindi = lang === "hi";
+  const hindiMeta = hindiPageMetadata[path];
+  const localizedTitle = hindi ? hiTitle ?? hindiMeta?.title ?? title : title;
+  const localizedDescription = hindi ? hiDesc ?? hindiMeta?.description ?? description : description;
   return {
-    title: hindi && hiTitle ? hiTitle : title,
-    description: hindi && hiDesc ? hiDesc : description,
+    title: localizedTitle,
+    description: localizedDescription,
     alternates: pageAlternates(lang, path),
     openGraph: {
       type: "website",
@@ -47,14 +65,14 @@ export function pageMetadata({
       alternateLocale: hindi ? ["en_IN"] : ["hi_IN"],
       url: `${normalizedSiteUrl}${visiblePath(lang, path)}`,
       siteName: "Menulift",
-      title: hindi && hiTitle ? hiTitle : title,
-      description: hindi && hiDesc ? hiDesc : description,
+      title: localizedTitle,
+      description: localizedDescription,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Menulift Zomato and Swiggy onboarding" }],
     },
     twitter: {
       card: "summary",
-      title: hindi && hiTitle ? hiTitle : title,
-      description: hindi && hiDesc ? hiDesc : description,
+      title: localizedTitle,
+      description: localizedDescription,
     },
   };
 }
@@ -95,7 +113,7 @@ export const seoPages: SeoDoc[] = [
       { t: "Go live with a priced menu", d: "Your menu goes up priced for margin, with launch offers set so the first orders arrive." },
     ],
     faqs: [
-      { q: "Is listing on Zomato free?", a: "Yes. Zomato does not charge to list. Menulift charges for its service: documents, applications, follow-ups and menu setup." },
+      { q: "Is listing on Zomato free?", a: "Platform onboarding fees and other charges can vary by agreement and location. Check Zomato's current terms; Menulift charges separately for its own service." },
       { q: "How long does Zomato onboarding take?", a: "It depends on how ready your documents are. Our aim is about a week from the point your documents are ready. The free call gives you your own date." },
       { q: "What documents do I need for Zomato?", a: "Usually an FSSAI licence or registration, PAN, bank account proof, and your menu with prices. See the full list on our documents page." },
     ],
@@ -111,7 +129,7 @@ export const seoPages: SeoDoc[] = [
         { t: "मुनाफ़े वाली मेन्यू से लाइव", d: "आपकी मेन्यू मार्जिन के हिसाब से प्राइस और लॉन्च ऑफर के साथ लाइव होती है।" },
       ],
       faqs: [
-        { q: "Zomato पर लिस्टिंग मुफ़्त है?", a: "हाँ। Zomato लिस्टिंग का कोई चार्ज नहीं लेता। डॉक्यूमेंट, आवेदन, फॉलो-अप और मेन्यू सेटअप जैसी Menulift की सेवा अलग से चार्ज होती है।" },
+        { q: "Zomato पर लिस्टिंग मुफ़्त है?", a: "प्लेटफॉर्म की ऑनबोर्डिंग फीस और अन्य शुल्क समझौते और स्थान के अनुसार अलग हो सकते हैं। Zomato के मौजूदा नियम जाँचें; Menulift की सेवा का शुल्क अलग है।" },
         { q: "Zomato ऑनबोर्डिंग में कितना समय लगता है?", a: "यह डॉक्यूमेंट की तैयारी पर निर्भर करता है। डॉक्यूमेंट तैयार होने के बाद हमारा लक्ष्य लगभग एक हफ्ता है।" },
         { q: "Zomato के लिए कौन-से डॉक्यूमेंट चाहिए?", a: "आम तौर पर FSSAI लाइसेंस या रजिस्ट्रेशन, PAN, बैंक अकाउंट प्रूफ और कीमतों वाला मेन्यू चाहिए।" },
       ],
@@ -132,7 +150,7 @@ export const seoPages: SeoDoc[] = [
       { t: "Menu and launch", d: "Your menu goes live priced for margin, with launch offers to win the first orders." },
     ],
     faqs: [
-      { q: "Is Swiggy partner registration free?", a: "Yes. Swiggy does not charge to list. Menulift charges for its service." },
+      { q: "Is Swiggy partner registration free?", a: "Platform fees and other charges can vary. Check Swiggy's current partner terms for your business; Menulift charges separately for its own service." },
       { q: "Can I go live on Zomato and Swiggy together?", a: "Yes. We prepare one set of documents and file on both, so you go live on both apps at about the same time." },
       { q: "Why do Swiggy applications get rejected?", a: "Common reasons are name mismatches between licence and listing, unclear photos and wrong categories. We check each one before filing." },
     ],
@@ -148,7 +166,7 @@ export const seoPages: SeoDoc[] = [
         { t: "मेन्यू और लॉन्च", d: "मेन्यू मुनाफ़े के हिसाब से प्राइस और पहले ऑर्डर के लिए लॉन्च ऑफर के साथ लाइव होती है।" },
       ],
       faqs: [
-        { q: "Swiggy पार्टनर रजिस्ट्रेशन मुफ़्त है?", a: "हाँ। Swiggy लिस्टिंग का अलग से चार्ज नहीं लेता। Menulift की सेवा के लिए शुल्क होता है।" },
+        { q: "Swiggy पार्टनर रजिस्ट्रेशन मुफ़्त है?", a: "प्लेटफॉर्म फीस और अन्य शुल्क अलग हो सकते हैं। अपने बिज़नेस के लिए Swiggy के मौजूदा पार्टनर नियम जाँचें; Menulift की सेवा का शुल्क अलग है।" },
         { q: "क्या Zomato और Swiggy दोनों पर एक साथ जा सकते हैं?", a: "हाँ। हम एक तैयारी से दोनों पर आवेदन कर सकते हैं।" },
         { q: "Swiggy आवेदन क्यों रिजेक्ट होता है?", a: "नाम का अंतर, धुंधली फोटो और गलत कैटेगरी आम वजह हैं। हम आवेदन से पहले सब जाँचते हैं।" },
       ],

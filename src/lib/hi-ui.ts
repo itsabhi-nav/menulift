@@ -35,6 +35,13 @@ export const hiUI: Record<string, string> = {
 
   // hero
   "Our promises to you": "आपसे हमारे वादे",
+  "Official sources": "आधिकारिक स्रोत",
+  "Related guides": "संबंधित गाइड",
+  "Check current requirements and fees directly with the relevant platform or authority.": "मौजूदा आवश्यकताएँ और शुल्क संबंधित प्लेटफॉर्म या प्राधिकरण से सीधे जाँचें।",
+  "Zomato's restaurant onboarding guide": "Zomato की रेस्टोरेंट ऑनबोर्डिंग गाइड",
+  "Swiggy's restaurant partner guide": "Swiggy की रेस्टोरेंट पार्टनर गाइड",
+  "FSSAI restaurant application guide": "FSSAI की रेस्टोरेंट आवेदन गाइड",
+  "Menulift charges for the help you choose. Platform fees and terms may vary.": "Menulift आपके चुने हुए काम के लिए शुल्क लेता है। प्लेटफॉर्म के शुल्क और नियम अलग हो सकते हैं।",
   "THE FIRST LAKH": "पहला लाख",
   "7 days to decide": "फैसले के लिए 7 दिन",
   or: "या",

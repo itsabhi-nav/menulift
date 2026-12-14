@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "@/components/L";
-import { AnimatePresence, motion } from "motion/react";
 import { Cta, Plus, Section } from "../ui";
 import { useContent, useT } from "@/components/I18n";
 
@@ -50,22 +49,11 @@ export function Faq({ limit }: { limit?: number }) {
                     </span>
                   </button>
                 </h3>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`faq-${i}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                      className="overflow-hidden"
-                    >
+                    <div id={`faq-${i}`} hidden={!isOpen}>
                       <p className="max-w-[60ch] pb-5 text-[15px] leading-relaxed text-slate sm:pb-7 sm:text-[17px]">
                         {f.a}
                       </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                    </div>
               </div>
             );
           })}

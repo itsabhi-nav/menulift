@@ -275,11 +275,11 @@ export const testimonials = [
 export const faqs = [
   {
     q: "Is listing on Zomato and Swiggy free?",
-    a: "Yes. The platforms do not charge to list. Menulift charges for its service: documents, applications, follow-ups and menu setup.",
+    a: "Platform onboarding fees and other charges may vary by agreement or location. Check the current terms with each platform. Menulift charges separately for its own service.",
   },
   {
     q: "How long does Zomato onboarding take?",
-    a: "With documents in order, most kitchens go live in about a week. Without help, owners often lose three to six weeks to rejections and resubmissions.",
+    a: "Timelines depend on document readiness, platform review and any corrections needed. We aim to get your kitchen live in about a week once complete documents are received.",
   },
   {
     q: "Which documents do I need?",

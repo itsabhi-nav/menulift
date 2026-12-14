@@ -4,8 +4,6 @@ import { PageHeader } from "@/components/PageHeader";
 import { Offers } from "@/components/sections/Offers";
 import { Compare } from "@/components/sections/Compare";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { JsonLd } from "@/components/JsonLd";
-import { offers } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -23,20 +21,9 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
   const t = (s: string) => translate(lang as Locale, s);
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@graph": offers.map((o) => ({
-            "@type": "Service",
-            name: o.name,
-            provider: { "@type": "ProfessionalService", name: "Menulift" },
-            offers: { "@type": "Offer", price: o.price.replace(/[^\d]/g, ""), priceCurrency: "INR" },
-          })),
-        }}
-      />
       <PageHeader
         title={t("Simple pricing, no surprises")}
-        sub={t("Listing on Zomato and Swiggy is free. You pay us only for the help you choose.")}
+        sub={t("Menulift charges for the help you choose. Platform fees and terms may vary.")}
         video="15875"
       />
       <Offers />
