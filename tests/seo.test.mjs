@@ -36,6 +36,8 @@ test("robots and llms files use configured origin and protect admin paths", asyn
 
 test("localized pages serve a unique canonical, language alternatives, H1 and valid JSON-LD", async () => {
   const paths = ["", "pricing", "faq", "zomato-onboarding", "swiggy-onboarding", "documents-for-zomato-swiggy", "fssai-for-cloud-kitchen", "how-it-works", "results", "about", "book", "check", "partners", "privacy", "terms"];
+  const titles = new Map();
+  const descriptions = new Map();
   for (const path of paths.flatMap((p) => [p ? `/${p}` : "/", p ? `/hi/${p}` : "/hi"])) {
     const { response, body } = await page(path);
     assert.equal(response.status, 200, path);
@@ -43,10 +45,48 @@ test("localized pages serve a unique canonical, language alternatives, H1 and va
     assert.ok(link, `${path}: missing canonical`);
     assert.equal(link[1].replace(/\/$/, ""), `${canonical}${path === "/" ? "" : path}`, path);
     assert.equal((body.match(/<h1(?:\s|>)/g) || []).length, 1, path);
+    const title = body.match(/<title>(.*?)<\/title>/)?.[1];
+    const description = body.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1];
+    assert.ok(title && description, `${path}: title or description missing`);
+    assert.ok(!titles.has(title), `${path}: duplicate title with ${titles.get(title)}`);
+    assert.ok(!descriptions.has(description), `${path}: duplicate description with ${descriptions.get(description)}`);
+    titles.set(title, path);
+    descriptions.set(description, path);
+    assert.match(body, /<meta\s+property="og:title"/i, `${path}: Open Graph missing`);
+    assert.match(body, /<meta\s+name="twitter:card"/i, `${path}: Twitter card missing`);
+    assert.doesNotMatch(body, /<meta\s+name="robots"\s+content="[^"]*noindex/i, `${path}: unexpectedly noindex`);
     for (const language of ["en", "hi", "x-default"]) assert.match(body, new RegExp(`hreflang="${language}"`, "i"), `${path}: ${language}`);
     const schemas = [...body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
     assert.ok(schemas.length > 0, `${path}: no JSON-LD`);
     for (const schema of schemas) assert.doesNotThrow(() => JSON.parse(schema[1]), path);
+  }
+});
+
+test("FAQ answers and official guidance are in server-rendered HTML", async () => {
+  const faq = await page("/faq");
+  assert.ok(faq.body.includes("Platform onboarding fees and other charges may vary"));
+  const guide = await page("/documents-for-zomato-swiggy");
+  assert.ok(guide.body.includes("FSSAI restaurant application guide"));
+  assert.ok(guide.body.includes("/fssai-for-cloud-kitchen"));
+});
+
+test("crawlable internal page links resolve without broken links or redirects", async () => {
+  const pages = ["", "pricing", "faq", "zomato-onboarding", "swiggy-onboarding", "documents-for-zomato-swiggy", "fssai-for-cloud-kitchen", "how-it-works", "results", "about", "book", "check", "partners", "privacy", "terms"];
+  const links = new Set();
+  for (const path of pages.flatMap((p) => [p ? `/${p}` : "/", p ? `/hi/${p}` : "/hi"])) {
+    const { body } = await page(path);
+    for (const match of body.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
+      const href = match[1].replaceAll("&amp;", "&");
+      if (!href.startsWith("/") || href.startsWith("//")) continue;
+      const url = new URL(href, server);
+      if (/\.[a-z\d]+$/i.test(url.pathname)) continue;
+      links.add(url.pathname);
+    }
+  }
+  assert.ok(links.size > 0, "No internal links found");
+  for (const path of links) {
+    const { response } = await page(path);
+    assert.equal(response.status, 200, `${path} returned ${response.status}`);
   }
 });
 

@@ -35,7 +35,7 @@
 
 ## Follow-up gap review — 15 December 2026
 
-Scope: the owner requested comparison with `final_claude_seo.md` and safe gap filling. Working branch: `seo/stage-1-20261215`; no follow-up commit, push, deploy, sitemap submission or outreach. The document's staged stop is superseded by the owner's direct request to fill feasible gaps. Existing crawler, canonical, indexing and redirect rules were not changed in this follow-up.
+Scope: the owner requested comparison with `final_claude_seo.md` and safe gap filling. Working branch: `seo/stage-1-20261215`; no push, deploy, sitemap submission or outreach. The document's staged stop is superseded by the owner's direct request to fill feasible gaps. Existing crawler, canonical, indexing and redirect rules were not changed in this follow-up.
 
 ### Completed
 - `BASELINE.md` and `PAGE-BASELINE.csv`: post-SEO production-build baseline for 30 localized pages; no pre-SEO measurements were invented.

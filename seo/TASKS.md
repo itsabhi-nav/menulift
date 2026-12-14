@@ -4,7 +4,7 @@ Impact/Effort: H high, M medium, L low. P0: indexing/trust blockers or high impa
 
 | ID | Stage | Task | Priority | Impact | Effort | Status | Evidence / files | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P01 | Preflight | Isolate work and preserve user drafts | P0 | H | L | Completed | `seo/stage-1-20261215`, git status | Existing media drafts untouched; no commit or push. |
+| P01 | Preflight | Isolate work and preserve user drafts | P0 | H | L | Completed | `seo/stage-1-20261215`, git status | Existing media drafts untouched; no push. |
 | P02 | Preflight | Capture environment, prior limitations and page baseline | P0 | H | M | Completed | BASELINE.md, PAGE-BASELINE.csv | Snapshot is after previous SEO, not before. |
 | R01 | 1 | Business discovery and qualitative sources | P1 | H | M | Completed | SEO-RESEARCH.md, KEYWORD-RESEARCH.md | Tier B. No invented volumes. |
 | R02 | 1 | Map all EN/HI indexable pages | P1 | H | M | Completed | KEYWORD-MAPPING.csv | Keyword selections are estimates. |
