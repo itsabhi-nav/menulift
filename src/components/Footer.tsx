@@ -72,12 +72,12 @@ export function Footer() {
           <div className="col-span-2 md:col-span-1">
             <p className="text-[15px] font-semibold">{t("Talk to us")}</p>
             <ul className="mt-4 space-y-3 text-[15px] text-slate-light">
-              <li>
+              {site.whatsappNumber && <li>
                 <a href={`https://wa.me/${site.whatsappNumber}`} className="transition-colors hover:text-accent">WhatsApp {site.phoneDisplay}</a>
-              </li>
-              <li>
+              </li>}
+              {site.email && <li>
                 <a href={`mailto:${site.email}`} className="transition-colors hover:text-accent">{site.email}</a>
-              </li>
+              </li>}
               {personal?.instagram && <li><a href={personal.instagram} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">Instagram</a></li>}
               {personal?.linkedin && <li><a href={personal.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">LinkedIn</a></li>}
               {personal?.youtube && <li><a href={personal.youtube} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">YouTube</a></li>}

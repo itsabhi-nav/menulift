@@ -379,7 +379,7 @@ export function CheckFlow() {
                 />
               </div>
 
-              <div className="mt-8 rounded-2xl border border-dashed border-line-dark p-5">
+              {site.whatsappNumber && <div className="mt-8 rounded-2xl border border-dashed border-line-dark p-5">
                 <p className="font-display text-[18px] font-bold">{t("Not ready to book?")}</p>
                 <p className="mt-1 text-[15px] text-slate-light">
                   {t("We'll send your checklist on WhatsApp, with one useful tip a month until you are ready.")}
@@ -394,7 +394,7 @@ export function CheckFlow() {
                   {t("Send me my checklist on WhatsApp")}
                   <Arrow />
                 </a>
-              </div>
+              </div>}
             </motion.section>
           )}
         </>

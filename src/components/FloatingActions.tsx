@@ -59,7 +59,7 @@ export function FloatingActions() {
           <path d="M12 19V5M5 12l7-7 7 7" />
         </svg>
       </button>
-      <a
+      {site.whatsappNumber && <a
         href={wa}
         target="_blank"
         rel="noopener noreferrer"
@@ -67,7 +67,7 @@ export function FloatingActions() {
         className={`fixed bottom-5 right-4 z-40 h-12 w-12 place-items-center rounded-full bg-wa text-white shadow-xl transition-[transform,opacity] hover:scale-105 md:bottom-6 md:grid md:h-14 md:w-14 ${pastHero || onBook ? "hidden" : "grid"}`}
       >
         <WhatsApp className="h-8 w-8" />
-      </a>
+      </a>}
 
       <div
         className={`fixed inset-x-0 bottom-0 z-30 border-t border-line-dark bg-ink/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur transition-transform duration-300 md:hidden ${
@@ -76,7 +76,7 @@ export function FloatingActions() {
         aria-hidden={!pastHero || onBook}
       >
         <div className="flex gap-2">
-          <a
+          {site.whatsappNumber && <a
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
@@ -85,7 +85,7 @@ export function FloatingActions() {
             className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-wa text-white"
           >
             <WhatsApp className="h-7 w-7" />
-          </a>
+          </a>}
           <Link
             href={site.ctaHref}
             tabIndex={pastHero && !onBook ? 0 : -1}

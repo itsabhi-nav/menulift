@@ -176,12 +176,12 @@ export function Nav() {
             >
               <span>{site.quizLabel}</span><span className="mt-1 text-[12px] text-paper/60">{t("Free 2-minute checklist")}</span>
             </Link>
-            <a
+            {site.whatsappNumber && <a
               href={`https://wa.me/${site.whatsappNumber}`}
               className="mt-5 block text-center text-[14px] text-slate-light"
             >
               WhatsApp {site.phoneDisplay}
-            </a>
+            </a>}
           </div>
         </div>,
         document.body,

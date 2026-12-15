@@ -158,10 +158,10 @@ export function BookingCard({
         `Budget for help: ${budget}`,
         utm.utm_source && `Source: ${utm.utm_source}${utm.utm_campaign ? " / " + utm.utm_campaign : ""}`,
       ].filter(Boolean);
-      const link = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+      const link = site.whatsappNumber ? `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}` : "";
       track("booking_made", { eventId, slot: `${date} ${time}`, channel });
       setDone({ when: `${dayLong(day)}, ${slotLabel} IST`, link });
-      window.open(link, "_blank", "noopener,noreferrer");
+      if (link) window.open(link, "_blank", "noopener,noreferrer");
       load();
     } catch {
       setError("No connection. Please check your internet and try again.");
@@ -180,16 +180,16 @@ export function BookingCard({
         </span>
         <h3 className="mt-5 font-display text-[28px] leading-tight">{t("Your slot is reserved.")}</h3>
         <p className="mt-3 text-[16px] leading-relaxed text-slate">
-          <strong className="text-ink">{done.when}</strong>. We will message you on WhatsApp with the call link and details. You can also send us this message now, so we can confirm faster.
+          <strong className="text-ink">{done.when}</strong>. We will message you on WhatsApp with the call link and details.{done.link ? " You can also send us this message now, so we can confirm faster." : ""}
         </p>
-        <a
+        {done.link && <a
           href={done.link}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-5 flex min-h-14 w-full items-center justify-center rounded-full bg-wa text-[17px] font-bold text-white"
         >
           {t("Send us a message on WhatsApp")}
-        </a>
+        </a>}
         <div className="mt-6 rounded-2xl bg-white p-5">
           <p className="font-semibold">{t("Keep these documents handy for the call")}</p>
           <ul className="mt-3 space-y-1.5 text-[15px] text-slate">
@@ -263,10 +263,9 @@ export function BookingCard({
         {noDays ? (
           <p className="mt-3 rounded-xl bg-white p-4 text-[15px] leading-snug">
             No slots are open right now.{" "}
-            <a className="font-semibold underline" href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent("Hi Menulift, I would like to book a call. When is a slot free?")}`}>
+            {site.whatsappNumber && <a className="font-semibold underline" href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent("Hi Menulift, I would like to book a call. When is a slot free?")}`}>
               {t("Message us on WhatsApp")}
-            </a>
-            .
+            </a>}
           </p>
         ) : (
           <div className={`mt-3 grid grid-cols-3 gap-2 ${(day?.slots.length ?? 0) > 12 ? "max-h-[19rem] overflow-y-auto pr-1" : ""}`}>

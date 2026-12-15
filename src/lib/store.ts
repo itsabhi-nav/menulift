@@ -60,21 +60,13 @@ export async function saveSchedule(input: unknown) {
 }
 
 const PERSONAL_KEY = "personal_settings";
-let personalCache: { value: PersonalSettings; expires: number } | undefined;
 
 export async function getPersonalSettings(): Promise<PersonalSettings> {
-  if (personalCache && personalCache.expires > Date.now()) return personalCache.value;
   const raw = await (await be()).getSetting(PERSONAL_KEY);
-  if (!raw) {
-    personalCache = { value: defaultPersonalSettings, expires: Date.now() + 60_000 };
-    return defaultPersonalSettings;
-  }
+  if (!raw) return defaultPersonalSettings;
   try {
-    const value = { ...defaultPersonalSettings, ...(JSON.parse(raw) as Partial<PersonalSettings>) };
-    personalCache = { value, expires: Date.now() + 60_000 };
-    return value;
+    return { ...defaultPersonalSettings, ...(JSON.parse(raw) as Partial<PersonalSettings>) };
   } catch {
-    personalCache = { value: defaultPersonalSettings, expires: Date.now() + 60_000 };
     return defaultPersonalSettings;
   }
 }
@@ -108,6 +100,5 @@ export async function savePersonalSettings(input: unknown): Promise<PersonalSett
     facebook: cleanUrl("facebook"),
   };
   await (await be()).setSetting(PERSONAL_KEY, JSON.stringify(settings));
-  personalCache = { value: settings, expires: Date.now() + 60_000 };
   return settings;
 }

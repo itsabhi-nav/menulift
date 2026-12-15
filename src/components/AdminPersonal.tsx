@@ -30,67 +30,82 @@ export function AdminPersonal({ initial }: { initial: PersonalSettings }) {
     }
     setPhotoBusy(true);
     setMessage("");
-    const form = new FormData();
-    form.set("photo", file);
-    const response = await fetch("/api/admin/founder-photo", { method: "POST", body: form });
-    setPhotoBusy(false);
-    if (!response.ok) {
-      const body = await response.json().catch(() => null);
-      setMessage(body?.error === "bad_file_type"
-        ? "Use a JPG, PNG or WebP image."
-        : body?.error === "bad_file_size"
-          ? "The image must be smaller than 5 MB."
-          : "The photo could not be uploaded.");
-      return;
+    try {
+      const form = new FormData();
+      form.set("photo", file);
+      const response = await fetch("/api/admin/founder-photo", { method: "POST", body: form });
+      if (!response.ok) {
+        const body = await response.json().catch(() => null);
+        setMessage(body?.error === "bad_file_type"
+          ? "Use a JPG, PNG or WebP image."
+          : body?.error === "bad_file_size"
+            ? "The image must be smaller than 5 MB."
+            : "The photo could not be uploaded.");
+        return;
+      }
+      const next = (await response.json()) as PersonalSettings;
+      setValue((current) => ({ ...current, founderPhoto: next.founderPhoto }));
+      setSaved((previous) => JSON.stringify({ ...(JSON.parse(previous) as PersonalSettings), founderPhoto: next.founderPhoto }));
+      setPhotoPreview(next.founderPhoto);
+      setMessage("Founder photo replaced and saved.");
+    } catch {
+      setMessage("The photo could not be uploaded. Please check your connection and try again.");
+    } finally {
+      setPhotoBusy(false);
     }
-    const next = (await response.json()) as PersonalSettings;
-    setValue(next);
-    setSaved(JSON.stringify(next));
-    setPhotoPreview(next.founderPhoto);
-    setMessage("Founder photo replaced and saved.");
   }
 
   async function removePhoto() {
     if (!window.confirm("Remove the founder photo?")) return;
     setPhotoBusy(true);
-    const response = await fetch("/api/admin/founder-photo", { method: "DELETE" });
-    setPhotoBusy(false);
-    if (!response.ok) {
-      setMessage("The photo could not be removed.");
-      return;
+    try {
+      const response = await fetch("/api/admin/founder-photo", { method: "DELETE" });
+      if (!response.ok) {
+        setMessage("The photo could not be removed.");
+        return;
+      }
+      const next = (await response.json()) as PersonalSettings;
+      setValue((current) => ({ ...current, founderPhoto: next.founderPhoto }));
+      setSaved((previous) => JSON.stringify({ ...(JSON.parse(previous) as PersonalSettings), founderPhoto: next.founderPhoto }));
+      setPhotoPreview("");
+      setMessage("Founder photo removed.");
+    } catch {
+      setMessage("The photo could not be removed. Please check your connection and try again.");
+    } finally {
+      setPhotoBusy(false);
     }
-    const next = (await response.json()) as PersonalSettings;
-    setValue(next);
-    setSaved(JSON.stringify(next));
-    setPhotoPreview("");
-    setMessage("Founder photo removed.");
   }
 
   async function save() {
     setBusy(true);
     setMessage("");
-    const response = await fetch("/api/admin/settings", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(value),
-    });
-    setBusy(false);
-    if (!response.ok) {
-      setMessage("Could not save. Please sign in again.");
-      return;
+    try {
+      const response = await fetch("/api/admin/settings", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(value),
+      });
+      if (!response.ok) {
+        setMessage(response.status === 401 ? "Could not save. Please sign in again." : "Could not save. Please try again.");
+        return;
+      }
+      const next = (await response.json()) as PersonalSettings;
+      setValue(next);
+      setSaved(JSON.stringify(next));
+      setMessage("Saved. Personal information is updated across the website.");
+    } catch {
+      setMessage("Could not save. Please check your connection and try again.");
+    } finally {
+      setBusy(false);
     }
-    const next = (await response.json()) as PersonalSettings;
-    setValue(next);
-    setSaved(JSON.stringify(next));
-    setMessage("Saved. Personal information is updated across the website.");
   }
 
   const inputs: { key: keyof PersonalSettings; label: string; type?: string; placeholder?: string }[] = [
-    { key: "founderName", label: "Founder name", placeholder: "Anshuman" },
+    { key: "founderName", label: "Founder name", placeholder: "Founder name" },
     { key: "founderRole", label: "Founder role", placeholder: "Founder of Menulift" },
     { key: "email", label: "Public email", type: "email", placeholder: "hello@menulift.in" },
-    { key: "phoneDisplay", label: "Phone shown on website", type: "tel", placeholder: "+91 98765 43210" },
-    { key: "whatsappNumber", label: "WhatsApp number with country code", type: "tel", placeholder: "919876543210" },
+    { key: "phoneDisplay", label: "Phone shown on website", type: "tel", placeholder: "Phone number" },
+    { key: "whatsappNumber", label: "WhatsApp number with country code", type: "tel", placeholder: "Country code and number" },
     { key: "linkedin", label: "LinkedIn URL", type: "url", placeholder: "https://linkedin.com/in/..." },
     { key: "instagram", label: "Instagram URL", type: "url", placeholder: "https://instagram.com/..." },
     { key: "youtube", label: "YouTube URL", type: "url", placeholder: "https://youtube.com/@..." },
@@ -102,7 +117,7 @@ export function AdminPersonal({ initial }: { initial: PersonalSettings }) {
       title="Personal info"
       subtitle="Update the public founder and contact details used across Menulift."
       actions={
-        <button type="button" disabled={!dirty || busy} onClick={save} className="min-h-11 rounded-full bg-ink px-5 text-[14px] font-semibold text-paper disabled:cursor-not-allowed disabled:opacity-40">
+        <button type="button" disabled={!dirty || busy || photoBusy} onClick={save} className="min-h-11 rounded-full bg-ink px-5 text-[14px] font-semibold text-paper disabled:cursor-not-allowed disabled:opacity-40">
           {busy ? "Saving..." : "Save changes"}
         </button>
       }
@@ -126,7 +141,7 @@ export function AdminPersonal({ initial }: { initial: PersonalSettings }) {
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
                   className="sr-only"
-                  disabled={photoBusy}
+                  disabled={photoBusy || busy}
                   onChange={(event) => {
                     const file = event.target.files?.[0];
                     event.target.value = "";
@@ -135,7 +150,7 @@ export function AdminPersonal({ initial }: { initial: PersonalSettings }) {
                 />
               </label>
               {photoPreview && (
-                <button type="button" disabled={photoBusy} onClick={removePhoto} className="ml-2 min-h-11 rounded-full border border-line px-5 text-[14px] font-semibold text-danger-deep disabled:opacity-50">
+                <button type="button" disabled={photoBusy || busy} onClick={removePhoto} className="ml-2 min-h-11 rounded-full border border-line px-5 text-[14px] font-semibold text-danger-deep disabled:opacity-50">
                   Remove
                 </button>
               )}
@@ -151,6 +166,7 @@ export function AdminPersonal({ initial }: { initial: PersonalSettings }) {
                 type={item.type ?? "text"}
                 value={value[item.key]}
                 onChange={(event) => set(item.key, event.target.value)}
+                disabled={busy || photoBusy}
                 placeholder={item.placeholder}
                 className={`${field} mt-1.5 font-normal`}
               />

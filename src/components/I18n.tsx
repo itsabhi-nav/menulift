@@ -12,14 +12,24 @@ export function LocaleProvider({ locale, personal, children }: { locale: Locale;
   const [livePersonal, setLivePersonal] = useState<PersonalSettings>(personal ?? defaultPersonalSettings);
   useEffect(() => {
     let active = true;
-    fetch("/api/site/settings", { cache: "force-cache" })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((settings: PersonalSettings | null) => {
-        if (active && settings) setLivePersonal(settings);
-      })
-      .catch(() => undefined);
+    let request = 0;
+    const refresh = () => {
+      const current = ++request;
+      fetch("/api/site/settings", { cache: "no-store" })
+        .then((response) => (response.ok ? response.json() : null))
+        .then((settings: PersonalSettings | null) => {
+          if (active && current === request && settings) setLivePersonal(settings);
+        })
+        .catch(() => undefined);
+    };
+    const onVisible = () => { if (document.visibilityState === "visible") refresh(); };
+    refresh();
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       active = false;
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
   return (
@@ -39,26 +49,26 @@ export function useContent() {
   return useMemo(() => {
     const content = getContent(locale);
     if (!personal) return content;
-    const founderName = personal.founderName || content.founder.name;
-    const steps = content.steps.map((step) =>
-      step.who === "You and Anshuman" ? { ...step, who: `You and ${founderName}` } : step,
+    const founderName = personal.founderName || "Menulift team";
+    const steps = content.steps.map((step, index) =>
+      index === 0 ? { ...step, who: locale === "hi" ? `आप और ${founderName}` : `You and ${founderName}` } : step,
     );
     return {
       ...content,
       steps,
       site: {
         ...content.site,
-        whatsappNumber: personal.whatsappNumber || content.site.whatsappNumber,
+        whatsappNumber: personal.whatsappNumber,
         whatsappMessage: content.site.whatsappMessage,
-        email: personal.email || content.site.email,
-        phoneDisplay: personal.phoneDisplay || content.site.phoneDisplay,
+        email: personal.email,
+        phoneDisplay: personal.phoneDisplay,
       },
       founder: {
         ...content.founder,
-        name: personal.founderName || content.founder.name,
-        role: personal.founderRole || content.founder.role,
-        photo: personal.founderPhoto || content.founder.photo,
-        linkedin: personal.linkedin || content.founder.linkedin,
+        name: founderName,
+        role: personal.founderRole,
+        photo: personal.founderPhoto,
+        linkedin: personal.linkedin,
       },
     };
   }, [locale, personal]);
