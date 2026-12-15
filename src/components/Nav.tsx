@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "@/components/L";
 import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
@@ -20,12 +21,15 @@ const links = [
 ];
 
 export function Wordmark({ className = "" }: { className?: string }) {
-  const t = useT();
-  const { site } = useContent();
   return (
-    <span className={`font-display text-[22px] font-extrabold tracking-tight ${className}`}>
-      menu<span className="text-accent">{t("lift")}</span>
-    </span>
+    <Image
+      src="/brand/menulift-logo.png"
+      alt="Menulift"
+      width={1340}
+      height={365}
+      sizes="(min-width: 640px) 170px, 132px"
+      className={className || "mix-blend-screen h-10 w-[132px] object-contain sm:h-11 sm:w-[170px]"}
+    />
   );
 }
 

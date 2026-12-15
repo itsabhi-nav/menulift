@@ -44,7 +44,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1360px] px-4 pt-12 sm:px-8 sm:pt-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-line-dark pb-12 md:grid-cols-[1.4fr_1fr_1fr_1.1fr_1.2fr] md:gap-10">
           <div className="col-span-2 md:col-span-1">
-            <Wordmark className="text-[28px]" />
+            <Wordmark className="mix-blend-screen h-auto w-[230px] object-contain object-left" />
             <p className="mt-4 max-w-[30ch] text-[15px] leading-relaxed text-slate-light">
               {t("We get home kitchens, cloud kitchens and new restaurants live on Zomato and Swiggy.")}
             </p>
