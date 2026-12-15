@@ -11,8 +11,8 @@ export function Guarantees() {
   const cards = [
     {
       eyebrow: "Every plan",
-      title: "Live in 10 days.",
-      body: "If your kitchen isn't live within 10 days of sending complete documents, we keep working at no extra cost until it is.",
+      title: "Live in 7 days.",
+      body: "If your kitchen isn't live within 7 days of sending complete documents, we keep working at no extra cost until it is.",
       number: "01",
     },
     {
