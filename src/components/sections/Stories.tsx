@@ -79,7 +79,7 @@ export function Stories() {
               {t("Go-live stories")}
             </h2>
             <p className="max-w-[36ch] text-[17px] text-slate-light md:text-right">
-              {t("Real kitchens, real timelines: how long each took from first call to first order.")}
+              {t("Example stories and timelines, shown for illustration.")}
             </p>
           </div>
         </div>
@@ -102,7 +102,7 @@ export function Stories() {
                   </div>
                   <span className="inline-flex items-center gap-2 rounded-full bg-ink/90 px-3 py-1.5 text-[13px] font-bold text-live">
                     <span className="live-dot h-2 w-2 rounded-full bg-live" />
-                    {t("Live")}
+                    {t("Example")}
                   </span>
                 </div>
 

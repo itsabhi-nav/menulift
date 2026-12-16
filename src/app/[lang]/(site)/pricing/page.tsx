@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { translate, type Locale } from "@/lib/i18n";
 import { PageHeader } from "@/components/PageHeader";
 import { PricingPlans, PayoutGuard } from "@/components/sections/PricingPlans";
+import { FreeChecks } from "@/components/sections/FreeChecks";
 import { PlanComparison } from "@/components/sections/PlanComparison";
 import { Guarantees } from "@/components/sections/Guarantees";
 import { Compare } from "@/components/sections/Compare";
@@ -32,6 +33,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       <PlanComparison />
       <Guarantees />
       <PayoutGuard />
+      <FreeChecks />
       <Compare />
       <CtaBand />
     </>

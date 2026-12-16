@@ -161,16 +161,16 @@ export const compare = {
 // PLACEHOLDER stories: replace with real outlets, photos and permission.
 export const stories = [
   {
-    outlet: "Amma's Tiffin",
+    outlet: "Namma Kitchen",
     type: "Home kitchen",
-    city: "Pune",
+    city: "Bengaluru",
     days: 9,
     quote:
       "I thought the paperwork would take months. It took nine days, and my first order came the same evening.",
     name: "Priya Nair",
   },
   {
-    outlet: "Crave Box",
+    outlet: "Dilli Kitchen Co.",
     type: "Cloud kitchen",
     city: "Delhi",
     days: 6,
@@ -179,9 +179,9 @@ export const stories = [
     name: "Karan Malhotra",
   },
   {
-    outlet: "Spice Route",
+    outlet: "Kolkata Bhoj",
     type: "New restaurant",
-    city: "Mumbai",
+    city: "Kolkata",
     days: 8,
     quote:
       "We opened our doors and our online listing on the same week. Nothing was left pending.",

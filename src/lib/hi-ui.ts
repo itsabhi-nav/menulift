@@ -307,6 +307,7 @@ export const hiUI: Record<string, string> = {
   "Try again": "फिर कोशिश करें",
 
   // stories / pricing / misc
+  "Example stories and timelines, shown for illustration.": "उदाहरण के लिए दिखाई गई किचन कहानियाँ और समय।",
   "Go-live stories": "गो-लाइव कहानियाँ",
   "Real kitchens, real timelines: how long each took from first call to first order.":
     "असली किचन, असली समय: पहली कॉल से पहले ऑर्डर तक कितने दिन लगे।",
