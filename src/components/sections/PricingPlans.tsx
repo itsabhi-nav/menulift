@@ -32,8 +32,8 @@ function Items({ items, compact = false }: { items: string[][]; compact?: boolea
 export function PricingPlans() {
   const [selected, setSelected] = useState(1);
   return (
-    <section id="plans" className="bg-paper px-4 py-16 text-ink sm:px-8 sm:py-24 lg:py-32">
-      <div className="mx-auto max-w-[1360px]">
+    <section id="plans" className="bg-paper py-16 text-ink sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           <div>
             <p className="text-sm font-semibold text-slate">Plans for every kitchen</p>
