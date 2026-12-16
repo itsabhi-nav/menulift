@@ -18,7 +18,7 @@ export function FreeChecks() {
   const { site } = useContent();
   const button = "inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-ink px-4 py-2 text-[13px] font-bold leading-tight text-paper transition-colors hover:bg-ink-3";
   return (
-    <section className="bg-paper py-12 text-ink sm:py-20">
+    <section className="bg-paper pb-12 pt-5 text-ink sm:pb-20 sm:pt-8">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
         <div className="max-w-3xl"><p className="text-sm font-semibold text-slate">A little help, on us</p><h2 className="mt-2 text-[clamp(2rem,4vw,3.8rem)] leading-[1.06]">Not ready yet? <span className="text-slate">Start with something free.</span></h2><p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-slate sm:text-base">Each one helps solve a problem and shows you what to fix next. No payment, no obligation.</p></div>
         <div className="mt-6 grid gap-3 sm:mt-8 md:grid-cols-2 xl:grid-cols-4">

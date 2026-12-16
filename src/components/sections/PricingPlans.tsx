@@ -75,7 +75,7 @@ export function PricingPlans() {
 
 export function PayoutGuard() {
   return (
-    <section className="relative isolate bg-paper px-4 py-16 sm:px-8 sm:py-24 lg:py-28">
+    <section className="relative isolate bg-paper px-4 pb-4 pt-16 sm:px-8 sm:pb-6 sm:pt-24 lg:pt-28">
       <div className="relative mx-auto overflow-hidden rounded-[2rem] bg-ink px-6 py-10 text-paper sm:px-12 sm:py-16 lg:grid lg:max-w-[1360px] lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-16">
         <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent/10 blur-[90px]" aria-hidden />
         <div className="relative">
