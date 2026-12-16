@@ -15,10 +15,10 @@ export default function Page() {
             roti dough by Ssemmanda will (CC BY-SA 4.0), kitchen dough by Ermell (CC0), wood-fired oven by Øyvind Holmstad (CC BY-SA 4.0), dried chillies by Richard Mortel (CC BY 2.0).
           </p>
           <p>
-            Kitchen videos from <a className="underline" href="https://mixkit.co">Mixkit</a>, under the Mixkit free licence.
+            Indian food preparation footage from <a className="underline" href="https://www.pexels.com/video/person-preparing-a-food-8811070/">Pexels</a>. Other kitchen videos from <a className="underline" href="https://mixkit.co">Mixkit</a>, under the Mixkit free licence.
           </p>
           <p>
-            Hero kitchen footage by Ammad Rasool via <a className="underline" href="https://www.pexels.com/video/a-man-putting-green-chili-pepper-9797433/">Pexels</a>,
+            Hero kitchen footage by Vivaan Rupani via <a className="underline" href="https://www.pexels.com/video/woman-preparing-food-in-the-kitchen-7351818/">Pexels</a>,
             used under the Pexels licence.
           </p>
         </div>

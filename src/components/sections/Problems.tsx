@@ -153,7 +153,7 @@ export function Problems() {
                 <Arrow className="h-4 w-4" />
               </Link>
               <Link href={site.ctaHref} className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/25 px-7 text-[16px] font-semibold transition-colors hover:border-accent hover:text-accent">
-                {site.ctaLabel}
+                {t("Talk to Priti instead")}
               </Link>
             </div>
           </div>

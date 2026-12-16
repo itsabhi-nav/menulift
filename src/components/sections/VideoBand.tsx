@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "@/components/L";
-import { Arrow } from "../ui";
 import { LoopVideo } from "../LoopVideo";
 import { useContent, useT } from "@/components/I18n";
 
@@ -21,9 +20,9 @@ export function VideoBand() {
             <p className="mt-5 max-w-[40ch] text-[18px] text-slate-light sm:text-[21px]">
               {t("Ours is making yours happen sooner.")}
             </p>
-            <Link href={site.ctaHref} className="group mt-8 inline-flex items-center gap-2 text-[18px] font-medium text-accent hover:underline">
-              {site.ctaLabel}
-              <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <Link href={site.quizHref} className="mt-8 inline-flex min-h-16 flex-col items-center justify-center rounded-full bg-accent px-8 py-3 text-center font-semibold text-ink transition-transform hover:-translate-y-1">
+              <span>{t("Get my first order sooner →")}</span>
+              <span className="mt-1 text-xs font-medium text-ink/70">{t("Free 2-minute checklist")}</span>
             </Link>
           </div>
         </div>

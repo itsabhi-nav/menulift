@@ -1,7 +1,9 @@
-import { translate, type Locale } from "@/lib/i18n";
 import type { Metadata } from "next";
+import { translate, type Locale } from "@/lib/i18n";
 import { PageHeader } from "@/components/PageHeader";
-import { Offers } from "@/components/sections/Offers";
+import { PricingPlans, PayoutGuard } from "@/components/sections/PricingPlans";
+import { PlanComparison } from "@/components/sections/PlanComparison";
+import { Guarantees } from "@/components/sections/Guarantees";
 import { Compare } from "@/components/sections/Compare";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { pageMetadata } from "@/lib/seo";
@@ -26,7 +28,10 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         sub={t("Menulift charges for the help you choose. Platform fees and terms may vary.")}
         video="15875"
       />
-      <Offers />
+      <PricingPlans />
+      <PlanComparison />
+      <Guarantees />
+      <PayoutGuard />
       <Compare />
       <CtaBand />
     </>

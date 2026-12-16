@@ -313,6 +313,8 @@ export const hiUI: Record<string, string> = {
   "days to live": "दिन में लाइव",
   "Your kitchen could be next.": "अगला नंबर आपके किचन का हो सकता है।",
   "Menulift client go-live story": "Menulift क्लाइंट की गो-लाइव कहानी",
+  "Talk to Priti instead": "इसके बजाय प्रीति से बात करें",
+  "Get my first order sooner →": "मेरा पहला ऑर्डर जल्दी दिलाएँ →",
   "Pick your plan": "अपना प्लान चुनें",
   "Not sure which one fits? Start with the free call and we will recommend one.":
     "समझ नहीं आ रहा कौन-सा आपके लिए ठीक है? फ्री कॉल से शुरू करें, हम एक सुझाएँगे।",

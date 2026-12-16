@@ -42,7 +42,7 @@ export const hero = {
     "Start earning sooner. We handle your FSSAI, documents, applications and menu, so your kitchen takes its first orders without the wait.",
   microcopy: "Talk in Hindi or English · We reply on WhatsApp the same day",
   proof: [
-    { value: "200+", label: "outlets live" }, // PLACEHOLDER
+    { value: "253+", label: "outlets live" }, // PLACEHOLDER
     { value: "7 days", label: "average to go live" }, // PLACEHOLDER
     { value: "2", label: "platforms supported" },
   ],
@@ -50,7 +50,7 @@ export const hero = {
 
 // PLACEHOLDER numbers: replace with real figures before launch.
 export const stats = [
-  { to: 200, suffix: "+", label: "outlets live" },
+  { to: 253, suffix: "+", label: "outlets live" },
   { to: 7, suffix: " days", label: "average to go live" },
   { to: 50, suffix: "%+", label: "average order growth" },
   { to: 2, decimals: 0, suffix: "", label: "platforms supported" },
@@ -190,7 +190,7 @@ export const stories = [
 ];
 export const videoUrl = ""; // add a YouTube embed URL to show a video tile
 
-export const guaranteeDays = 10; // PLACEHOLDER: the client decides the go-live promise
+export const guaranteeDays = 7; // PLACEHOLDER: the client decides the go-live promise
 
 // PLACEHOLDER prices: the client decides before launch.
 export const offers = [

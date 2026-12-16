@@ -39,7 +39,7 @@ export function Bento() {
 
         <div className="bn-grid mt-8 grid gap-3 sm:mt-12 sm:gap-4 grid-cols-2 md:grid-cols-4 md:grid-rows-[repeat(2,minmax(0,300px))_minmax(0,340px)]">
           <div className={`${tile} col-span-2 flex min-h-[320px] flex-col justify-end bg-ink text-paper md:min-h-0 md:row-span-2`}>
-            <LoopVideo id="9286" />
+            <LoopVideo id="indian-food-prep" />
             <span className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" aria-hidden />
             <p className="relative max-w-[14ch] text-[32px] leading-[1.04] sm:text-[52px]">
               {t("Your kitchen, live on both apps.")}
@@ -61,7 +61,7 @@ export function Bento() {
           </div>
 
           <div className={`${tile} flex min-h-[150px] flex-col justify-between bg-ink text-paper`}>
-            <p className="text-[48px] leading-none sm:text-[84px]">{stats[0].to}+</p>
+            <p className="text-[48px] leading-none sm:text-[84px]">{stats[0].to}{stats[0].suffix}</p>
             <p className="text-[14px] text-slate-light sm:text-[17px]">{stats[0].label}</p>
           </div>
 

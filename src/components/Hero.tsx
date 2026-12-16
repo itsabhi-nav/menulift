@@ -21,7 +21,7 @@ export function Hero() {
     <section ref={root} data-hero className="relative isolate overflow-hidden bg-deep text-paper" aria-labelledby="hero-title">
       <div className="absolute inset-0 -z-10" aria-hidden>
         <div className="absolute inset-0">
-          <LoopVideo id="indian-food-hero" eager rate={0.85} className="object-[50%_50%] opacity-80" />
+          <LoopVideo id="woman-indian-kitchen" eager rate={0.85} className="object-[50%_50%] opacity-80" />
         </div>
         <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 75% 60% at 50% 45%, rgb(0 0 0 / 0.7), transparent 80%)" }} />
         <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/50 to-black/90" />

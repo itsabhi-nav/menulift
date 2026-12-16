@@ -93,13 +93,13 @@ export const hiContent: Partial<Content> = {
     copy: "हम आपका FSSAI, डॉक्यूमेंट, आवेदन और मेन्यू संभालते हैं, ताकि आपका किचन बिना इंतज़ार के पहले ऑर्डर ले सके।",
     microcopy: "हिंदी या अंग्रेज़ी में बात करें · WhatsApp पर उसी दिन जवाब",
     proof: [
-      { value: "200+", label: "आउटलेट लाइव" },
+      { value: "253+", label: "आउटलेट लाइव" },
       { value: "7 दिन", label: "औसतन लाइव होने में" },
       { value: "2", label: "प्लेटफॉर्म पर सहायता" },
     ],
   },
   stats: [
-    { to: 200, suffix: "+", label: "आउटलेट लाइव" },
+    { to: 253, suffix: "+", label: "आउटलेट लाइव" },
     { to: 7, suffix: " दिन", label: "औसतन लाइव होने में" },
     { to: 50, suffix: "%+", label: "औसत ऑर्डर वृद्धि" },
     { to: 2, decimals: 0, suffix: "", label: "प्लेटफॉर्म पर सहायता" },
